@@ -4,3 +4,8 @@
 *.tfvars
 *.plan
 *.bak*
+*.nieuw
+__pycache__/
+*.pyc
+.env
+.vaultpass

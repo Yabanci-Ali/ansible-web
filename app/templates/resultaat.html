@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titel %}Bestelling ontvangen{% endblock %}
+{% block inhoud %}
+<section class="hero" style="padding-bottom: 110px;">
+  <div class="container">
+    <span class="badge">Bestelling {{ 'bevestigd' if ok else 'ontvangen' }}</span>
+    <h1>Panda {{ naam }} krijgt {{ ('%.1f' % totaal).rstrip('0').rstrip('.') }} kg bamboe.</h1>
+    <p>Hieronder vind je het overzicht van de bestelling zoals ons team het per mail ontvangt.</p>
+  </div>
+</section>
+<main>
+  <div class="container layout">
+    <div class="kaart">
+      <h2>Overzicht van de bestelling</h2>
+      <p class="sub">Dit is de inhoud van de mail.</p>
+      <div class="melding {{ 'ok' if ok else 'fout' }}">{{ status }}</div>
+      {% for regel in tekst.strip().split('\n') if regel and ':' in regel %}
+        <div class="regel" style="border-color: var(--grijs-200);">
+          <span style="color: var(--grijs-600);">{{ regel.split(':', 1)[0] }}</span>
+          <strong>{{ regel.split(':', 1)[1] }}</strong>
+        </div>
+      {% endfor %}
+      <a class="knop" href="/">Nieuwe bestelling plaatsen</a>
+    </div>
+    <aside class="samenvatting">
+      <h3>Totaal</h3>
+      <div class="regel"><span>Panda</span><span>{{ naam }}</span></div>
+      <div class="totaal">
+        <small>Totaal bamboe</small>
+        <div>{{ ('%.1f' % totaal).rstrip('0').rstrip('.') }} <em>kg</em></div>
+      </div>
+    </aside>
+  </div>
+</main>
+{% endblock %}
