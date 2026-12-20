@@ -1,0 +1,49 @@
+---
+- name: Docker installeren en applicatie starten
+  hosts: docker
+  become: true
+  vars:
+    image_name: "de3pzzyy/panda-app"
+    image_tag: "1.0.0"
+    host_port: 80
+    container_port: 8000
+
+  tasks:
+    - name: Docker en Python-bindings installeren
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - python3-docker
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Docker-service starten en inschakelen
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Image ophalen van Docker Hub
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        tag: "{{ image_tag }}"
+        source: pull
+
+    - name: Container starten
+      community.docker.docker_container:
+        name: panda
+        image: "{{ image_name }}:{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "{{ host_port }}:{{ container_port }}"
+
+    - name: Controleren of de applicatie bereikbaar is
+      ansible.builtin.uri:
+        url: "http://localhost:{{ host_port }}/health"
+        status_code: 200
+      register: health
+      retries: 5
+      delay: 3
+      until: health.status == 200
