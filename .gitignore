@@ -9,3 +9,4 @@ __pycache__/
 *.pyc
 .env
 .vaultpass
+ansible/inventory-docker.ini
