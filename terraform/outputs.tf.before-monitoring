@@ -1,0 +1,42 @@
+output "ami_id" {
+  value = data.aws_ami.debian13.id
+}
+
+output "public_ips" {
+  value = { for name, vm in aws_instance.web : name => vm.public_ip }
+}
+
+output "private_ips" {
+  value = { for name, vm in aws_instance.web : name => vm.private_ip }
+}
+
+output "web_urls" {
+  value = { for name, vm in aws_instance.web : name => "http://${vm.public_ip}" }
+}
+
+output "ansible_inventory" {
+  value = yamlencode({
+    all = {
+      children = {
+        webservers = {
+          children = {
+            nginxservers = {
+              hosts = {
+                web1 = {
+                  ansible_host = aws_instance.web["web1"].public_ip
+                }
+              }
+            }
+            apacheservers = {
+              hosts = {
+                web2 = {
+                  ansible_host = aws_instance.web["web2"].public_ip
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  })
+}
