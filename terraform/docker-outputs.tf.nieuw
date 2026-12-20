@@ -1,4 +1,0 @@
-
-output "docker_ips" {
-  value = { for k, v in aws_instance.docker : k => v.public_ip }
-}
