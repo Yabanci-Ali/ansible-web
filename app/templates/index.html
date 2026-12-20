@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block titel %}Bamboe bestellen{% endblock %}
+{% block inhoud %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">Bamboelogistiek voor zoo's en opvangcentra</span>
+      <h1>De juiste hoeveelheid bamboe, voor elke panda.</h1>
+      <p>Vul het profiel van je panda in, kies de periode en wij berekenen direct hoeveel bamboe er nodig is. De bestelling komt meteen binnen bij ons team.</p>
+      <div class="stats">
+        <div class="stat"><strong>12 tot 38 kg</strong><span>bamboe per dag</span></div>
+        <div class="stat"><strong>99%</strong><span>van het dieet is bamboe</span></div>
+        <div class="stat"><strong>14 uur</strong><span>per dag aan het eten</span></div>
+      </div>
+    </div>
+    <div class="hero-panda">
+      <svg viewBox="0 0 240 240" aria-label="Panda met bamboe">
+        <rect x="186" y="40" width="14" height="180" rx="7" fill="#9bc53d"/>
+        <rect x="186" y="90" width="14" height="4" fill="#6f9a1f"/><rect x="186" y="150" width="14" height="4" fill="#6f9a1f"/>
+        <path d="M200 70 q30 -10 36 -34 q-26 4 -36 26z" fill="#9bc53d"/>
+        <path d="M186 120 q-28 -6 -38 -30 q26 2 38 22z" fill="#b5d96a"/>
+        <ellipse cx="110" cy="190" rx="78" ry="44" fill="#fff"/>
+        <ellipse cx="60" cy="200" rx="26" ry="30" fill="#14161a"/>
+        <ellipse cx="160" cy="200" rx="26" ry="30" fill="#14161a"/>
+        <circle cx="58" cy="52" r="26" fill="#14161a"/><circle cx="162" cy="52" r="26" fill="#14161a"/>
+        <circle cx="110" cy="104" r="76" fill="#fff"/>
+        <ellipse cx="80" cy="98" rx="20" ry="26" fill="#14161a" transform="rotate(-25 80 98)"/>
+        <ellipse cx="140" cy="98" rx="20" ry="26" fill="#14161a" transform="rotate(25 140 98)"/>
+        <circle cx="82" cy="96" r="7" fill="#fff"/><circle cx="138" cy="96" r="7" fill="#fff"/>
+        <circle cx="84" cy="97" r="3" fill="#14161a"/><circle cx="136" cy="97" r="3" fill="#14161a"/>
+        <ellipse cx="110" cy="130" rx="13" ry="9" fill="#14161a"/>
+        <path d="M100 146 q10 10 20 0" stroke="#14161a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="66" cy="132" r="8" fill="#f4b6c2" opacity=".6"/><circle cx="154" cy="132" r="8" fill="#f4b6c2" opacity=".6"/>
+        <ellipse cx="182" cy="170" rx="20" ry="16" fill="#14161a"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="container">
+    <form method="post" class="layout" id="bestelling">
+      <div class="kaart">
+        <h2>Nieuwe bestelling</h2>
+        <p class="sub">Alle velden zijn verplicht. De berekening rechts werkt live bij.</p>
+        {% if fout %}<div class="melding fout">{{ fout }}</div>{% endif %}
+        <div class="velden">
+          <div class="veld breed">
+            <label for="naam">Naam van de panda</label>
+            <input id="naam" name="naam" required maxlength="50" placeholder="bijvoorbeeld Bao Bao">
+          </div>
+          <div class="veld">
+            <label for="leeftijd">Leeftijd <span class="hint">in jaren</span></label>
+            <input id="leeftijd" name="leeftijd" type="number" min="1" max="40" required placeholder="5">
+          </div>
+          <div class="veld">
+            <label for="gewicht">Gewicht <span class="hint">in kg</span></label>
+            <input id="gewicht" name="gewicht" type="number" min="1" step="0.1" required placeholder="110">
+          </div>
+          <div class="veld">
+            <label for="kg_per_dag">Bamboe per dag <span class="hint">in kg</span></label>
+            <input id="kg_per_dag" name="kg_per_dag" type="number" min="1" step="0.1" value="20" required>
+          </div>
+          <div class="veld">
+            <label for="aantal">Periode</label>
+            <div class="duur">
+              <input id="aantal" name="aantal" type="number" min="1" value="1" required>
+              <select id="eenheid" name="eenheid">
+                <option value="dagen">dagen</option>
+                <option value="maanden" selected>maanden</option>
+                <option value="jaren">jaren</option>
+              </select>
+            </div>
+          </div>
+          <div class="veld breed">
+            <label for="email">E-mailadres <span class="hint">voor contact</span></label>
+            <input id="email" name="email" type="email" required maxlength="100" placeholder="naam@dierentuin.be">
+          </div>
+          <div class="veld breed">
+            <label for="straat">Straat en nummer</label>
+            <input id="straat" name="straat" required maxlength="100" placeholder="Dierenparklaan 1">
+          </div>
+          <div class="veld">
+            <label for="postcode">Postcode</label>
+            <input id="postcode" name="postcode" required maxlength="10" placeholder="2000">
+          </div>
+          <div class="veld">
+            <label for="plaats">Plaats</label>
+            <input id="plaats" name="plaats" required maxlength="60" placeholder="Antwerpen">
+          </div>
+        </div>
+        <button class="knop" type="submit">Bestelling plaatsen &rarr;</button>
+      </div>
+
+      <aside class="samenvatting">
+        <h3>Overzicht</h3>
+        <div class="regel"><span>Panda</span><span id="s-naam">nog niet ingevuld</span></div>
+        <div class="regel"><span>Per dag</span><span id="s-dag">20 kg</span></div>
+        <div class="regel"><span>Periode</span><span id="s-periode">1 maanden</span></div>
+        <div class="regel"><span>Aantal dagen</span><span id="s-dagen">30</span></div>
+        <div class="totaal">
+          <small>Totaal bamboe</small>
+          <div><span id="s-totaal">600</span> <em>kg</em></div>
+        </div>
+      </aside>
+    </form>
+
+    <section class="voordelen" id="voordelen">
+      <div class="voordeel">
+        <div class="icoon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f7d55" stroke-width="2"><path d="M12 2v20M8 6h8M8 12h8M8 18h8"/></svg></div>
+        <h4>Altijd vers</h4>
+        <p>Bamboe wordt per periode berekend, zodat er niets verspild wordt.</p>
+      </div>
+      <div class="voordeel">
+        <div class="icoon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f7d55" stroke-width="2"><path d="M4 4h16v16H4z M4 4l8 8 8-8"/></svg></div>
+        <h4>Directe bevestiging</h4>
+        <p>Elke bestelling gaat meteen per mail naar ons bestelteam.</p>
+      </div>
+      <div class="voordeel">
+        <div class="icoon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f7d55" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h4>Draait in Docker</h4>
+        <p>Dezelfde image op test en productie, controleerbaar via de versie.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  const dagen = { dagen: 1, maanden: 30, jaren: 365 };
+  const f = (id) => document.getElementById(id);
+  function bereken() {
+    const kg = parseFloat(f("kg_per_dag").value) || 0;
+    const n = parseInt(f("aantal").value) || 0;
+    const e = f("eenheid").value;
+    const d = n * dagen[e];
+    f("s-naam").textContent = f("naam").value.trim() || "nog niet ingevuld";
+    f("s-dag").textContent = kg + " kg";
+    f("s-periode").textContent = n + " " + e;
+    f("s-dagen").textContent = d.toLocaleString("nl-BE");
+    f("s-totaal").textContent = (Math.round(kg * d * 10) / 10).toLocaleString("nl-BE");
+  }
+  document.querySelectorAll("#bestelling input, #bestelling select").forEach((el) => el.addEventListener("input", bereken));
+  bereken();
+</script>
+{% endblock %}
